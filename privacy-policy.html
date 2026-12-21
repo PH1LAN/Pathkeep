@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — PathKeep</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 42px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      font-size: 14.5px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 26px 0 8px;
+      letter-spacing: -0.01em;
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 14px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="kicker">PathKeep Privacy Policy</div>
+    <h1>Zero Data Collection. 100% Local by Design.</h1>
+    <p class="updated">Effective Date: December 2026 · Extension: PathKeep — Local Step-by-Step Guide &amp; SOP Recorder</p>
+
+    <div class="summary-box">
+      <strong>Short version:</strong> PathKeep does not collect, store, sell, or transmit your screenshots, browsing history, DOM content, or guides to any server. Everything you record stays strictly on your own computer inside your browser.
+    </div>
+
+    <h2>1. Local-First Data Processing</h2>
+    <p>PathKeep is designed as a zero-cloud, offline-capable Chrome extension:</p>
+    <ul>
+      <li><strong>Screenshots &amp; Guides:</strong> When you explicitly click <em>Start Recording</em>, screenshots and step metadata are stored exclusively in your browser's local <code>IndexedDB</code> database on your device.</li>
+      <li><strong>Auto-Blur PII Detection:</strong> Sensitive data detection (emails, IBANs, credit card patterns, API tokens, phone numbers, and optional filters) runs 100% locally in your browser using deterministic regular expressions. PathKeep never sends page text or images to any cloud server or external AI API.</li>
+      <li><strong>Offline Exports:</strong> PDF, Single-File HTML, and Markdown + PNG (<code>.zip</code>) exports are generated entirely inside your browser with zero network requests.</li>
+      <li><strong>Temporary Recording State:</strong> Active session flags and a small in-memory frame buffer (up to 3 recent frames) are kept only while a recording is running and are cleared immediately when you click <em>Finish</em> or <em>Cancel</em>.</li>
+    </ul>
+
+    <h2>2. Data We Do NOT Collect</h2>
+    <ul>
+      <li>No screenshots, clicked element text, URLs, or recorded guides</li>
+      <li>No browsing history or background activity tracking</li>
+      <li>No analytics, telemetry, crash reporting, or advertising trackers</li>
+      <li>No user accounts or login credentials</li>
+    </ul>
+
+    <h2>3. Optional Pro License Verification &amp; Feedback</h2>
+    <p>PathKeep works without an account or internet connection. Only two strictly user-initiated actions ever make an HTTPS request:</p>
+    <ul>
+      <li><strong>Pro License Activation:</strong> If you purchase PathKeep Pro and manually enter a license key in the Pro License modal, only that license key is sent to Polar.sh to verify validity. Your license status is then cached locally in <code>chrome.storage.local</code> so Pro features work offline.</li>
+      <li><strong>Optional Feedback Form:</strong> If you choose to write and submit a message in the <em>Send Feedback</em> modal, only the category, optional rating, extension version, your typed message, and optional reply email are delivered via Web3Forms to our support inbox.</li>
+      <li><strong>Zero Workflow Leakage:</strong> Neither license validation nor feedback submission ever includes your screenshots, recorded guides, page URLs, DOM content, or browsing activity.</li>
+    </ul>
+
+    <h2>4. Browser Permissions Explained</h2>
+    <ul>
+      <li><code>activeTab</code> &amp; <code>tabs</code>: Follow your active recording session across pages and capture visible tab screenshots only while recording is active.</li>
+      <li><code>scripting</code>: Inject PathKeep's local click listener, PII scanner, and Shadow DOM control bar only during active recording sessions.</li>
+      <li><code>storage</code>: Store local preferences (such as Auto-Blur PII filter toggles) and ephemeral recording state.</li>
+      <li><code>&lt;all_urls&gt;</code>: Allow recording multi-page tutorials across any standard website you choose to document. PathKeep never runs on pages when recording is inactive.</li>
+    </ul>
+
+    <h2>5. Deleting Your Data</h2>
+    <p>Because all guides are stored locally on your machine, you have complete control at all times. You can delete individual guides inside PathKeep's popup or editor, or uninstall the extension to remove all stored local data immediately.</p>
+
+    <h2>6. Contact</h2>
+    <p>If you have questions about this Privacy Policy or PathKeep's security architecture, please contact us at <strong>support.pathkeep@gmail.com</strong>.</p>
+
+    <footer>
+      PathKeep — Local Step-by-Step Guide &amp; SOP Recorder · Built for privacy-first documentation.
+    </footer>
+  </main>
+</body>
+</html>
